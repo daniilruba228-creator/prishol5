@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Press — показать слова</title>
+  <style>
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;background:#0b1020;color:#fff}
+    .center{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:28px}
+    .big-btn{appearance:none;border:0;padding:30px 60px;border-radius:14px;background:#e11d48;color:white;font-size:48px;font-weight:800;cursor:pointer;box-shadow:0 12px 30px rgba(225,29,72,0.25);transition:transform .12s ease,box-shadow .12s}
+    .big-btn:active{transform:translateY(2px) scale(.995)}
+    .words{font-size:34px;line-height:1.3;text-align:center;max-width:90%;opacity:0;transform:translateY(12px) scale(.98);transition:opacity .25s ease,transform .25s ease}
+    .words.show{opacity:1;transform:translateY(0) scale(1)}
+  </style>
+</head>
+<body>
+  <div class="center">
+    <button id="pressBtn" class="big-btn" aria-pressed="false">press</button>
+
+    <div id="words" class="words" aria-live="polite" role="status"></div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('pressBtn');
+    const words = document.getElementById('words');
+    const phrase = 'ухожу вода есть.прихожу.воды нету';
+
+    btn.addEventListener('click', ()=>{
+      words.innerHTML = phrase.split('.').filter(Boolean).map((s,i)=>{
+        return '<div>' + s.trim() + (i < phrase.split('.').filter(Boolean).length - 1 ? '.' : '') + '</div>'
+      }).join('');
+      words.classList.add('show');
+      btn.setAttribute('aria-pressed','true');
+    });
+
+    btn.addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        btn.click();
+      }
+    });
+  </script>
+</body>
+</html>
